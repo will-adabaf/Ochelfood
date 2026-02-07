@@ -1,0 +1,38 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/(default)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    function isStoreOwner(storeId) {
+      return isSignedIn()
+        && get(/databases/(default)/documents/stores/$(storeId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isActiveStore(storeId) {
+      return get(/databases/(default)/documents/stores/$(storeId)).data.status == 'active';
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function underLimit() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    match /stores/{storeId}/{folder}/{fileName} {
+      allow read: if isActiveStore(storeId) || isAdmin() || isStoreOwner(storeId);
+      allow write: if (isAdmin() || isStoreOwner(storeId)) && isImage() && underLimit();
+    }
+  }
+}

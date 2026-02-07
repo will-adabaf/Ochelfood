@@ -1,0 +1,19 @@
+{
+  "projects": {
+    "default": "ochelfood-staging",
+    "staging": "ochelfood-staging",
+    "production": "ochelfood-prod"
+  },
+  "targets": {
+    "ochelfood-staging": {
+      "hosting": {
+        "web": ["ochelfood-web-staging"]
+      }
+    },
+    "ochelfood-prod": {
+      "hosting": {
+        "web": ["ochelfood-web-prod"]
+      }
+    }
+  }
+}

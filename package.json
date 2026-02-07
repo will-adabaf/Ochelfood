@@ -1,0 +1,13 @@
+{
+  "name": "ochelfood",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "dev:functions": "pnpm --filter functions serve",
+    "emulators": "firebase emulators:start",
+    "deploy:staging": "firebase use staging && firebase deploy",
+    "deploy:prod": "firebase use production && firebase deploy"
+  }
+}
